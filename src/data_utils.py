@@ -31,22 +31,37 @@ def get_real_dataset():
     
     return format_and_scale(X_train, X_test, y_train, y_test)
 
+def linear_function(X):
+    """Defines a linear decision boundary for synthetic data generation."""
+    w_true = np.array([1.0, -1.0])
+    y = np.sign(X @ w_true)
+    y[y == 0] = 1
+    return y
+
 def get_synthetic_separable(n_samples=500):
     """
-    Generates 2 well-separated 2D clusters (linearly separable).
+    Generates two well-separated 2D clusters (linearly separable).
     Returns: X_train, X_test, y_train, y_test formatted.
     """
-    X, y = make_blobs(n_samples=n_samples, centers=[[-3, -3], [3, 3]], cluster_std=1.0, random_state=42)
+    np.random.seed(42)
+    X = np.random.uniform(-5, 5, (n_samples, 2))
+    y = linear_function(X)
     
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
     return format_and_scale(X_train, X_test, y_train, y_test)
 
-def get_synthetic_non_separable(n_samples=500):
+def get_synthetic_non_separable(n_samples=500, noise_level=0.15):
     """
-    Generates 2 overlapping 2D clusters (not linearly separable).
+    Generates two overlapping 2D clusters (not linearly separable). Adds aleatoric noise by randomly flipping labels.
     Returns: X_train, X_test, y_train, y_test formatted.
     """
-    X, y = make_blobs(n_samples=n_samples, centers=[[-0.5, -0.5], [0.5, 0.5]], cluster_std=1.5, random_state=42)
+    np.random.seed(42)
+    X = np.random.uniform(-5, 5, (n_samples, 2))
+    y = linear_function(X)
+    
+    flip_mask = np.random.randn(n_samples) < noise_level
+    y[flip_mask] = -y[flip_mask]
     
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
     return format_and_scale(X_train, X_test, y_train, y_test)
