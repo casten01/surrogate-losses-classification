@@ -9,7 +9,7 @@ class BaseLoss(ABC):
         pass
 
     @abstractmethod
-    def compute_gradient(self, y_true: np.ndarray, y_pred: np.ndarray) -> np.ndarray:
+    def compute_gradient(self, y_true: np.ndarray, y_pred: np.ndarray, X: np.ndarray) -> np.ndarray:
         """Compute the gradient of the loss with respect to predicted scores."""
         pass
 
