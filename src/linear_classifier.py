@@ -70,7 +70,7 @@ class LinearClassifier:
             
             # Optimization metric (Surrogate Loss + L2 Penalty)
             base_loss = self.loss_function.compute_loss(y_train, y_pred_full)
-            reg_loss = 0.5 * self.lambda_reg * np.sum(self.w[1:]**2) # Exclude w[0]
+            reg_loss = 0.5 * self.lambda_reg * np.sum(self.w[1:]**2)
             self.loss_history.append(base_loss + reg_loss)
             
             # Evaluation metric (0-1 Loss / Classification Error)
