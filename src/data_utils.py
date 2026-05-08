@@ -60,7 +60,7 @@ def get_synthetic_non_separable(n_samples=500, noise_level=0.15):
     X = np.random.uniform(-5, 5, (n_samples, 2))
     y = linear_function(X)
     
-    flip_mask = np.random.randn(n_samples) < noise_level
+    flip_mask = np.random.rand(n_samples) < noise_level
     y[flip_mask] = -y[flip_mask]
     
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
