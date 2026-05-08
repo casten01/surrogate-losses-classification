@@ -24,6 +24,7 @@ class LinearClassifier:
         self.test_error_history = []
 
     def fit(self, X_train: np.ndarray, y_train: np.ndarray, X_test: np.ndarray = None, y_test: np.ndarray = None):
+        '''Trains the linear classifier using the specified solver and logs performance metrics.'''
         n_samples, n_features = X_train.shape
 
         self.w = np.zeros(n_features)
